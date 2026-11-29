@@ -2275,8 +2275,8 @@ class Engine:
 		is_datetime_field = df and df.fieldtype in ("Date", "Datetime") if df else False
 		is_creation_or_modified = fieldname in ("creation", "modified")
 
-		if operator.lower() in (">", ">="):
-			# Null values can never be greater than any non-null value
+		if operator.lower() in (">", ">=", "<", "<="):
+			# A null date is neither before nor after any date
 			if is_datetime_field or is_creation_or_modified:
 				return False
 

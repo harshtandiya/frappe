@@ -1486,7 +1486,9 @@ class TestDBQuery(IntegrationTestCase):
 				"User", {"last_active": ("between", ("2022-01-01", "2023-01-01"))}, run=0
 			).get_sql(),
 		)
-		self.assertIn("IFNULL", frappe.get_all("User", {"last_active": ("<", "2022-01-01")}, run=0).get_sql())
+		self.assertNotIn(
+			"IFNULL", frappe.get_all("User", {"last_active": ("<", "2022-01-01")}, run=0).get_sql()
+		)
 
 	def test_ambiguous_linked_tables(self):
 		from frappe.desk.reportview import get
